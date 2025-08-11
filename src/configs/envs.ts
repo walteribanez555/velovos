@@ -88,7 +88,7 @@ export const envs = {
     version: process.env.APP_VERSION ?? '1.0.0',
     description: process.env.APP_DESCRIPTION ?? 'Backend API for DetonApp',
     environment: (process.env.NODE_ENV as Environment) ?? 'development',
-    port: parseInt(process.env.PORT ?? '3000', 10),
+    port: parseInt(process.env.PORT ?? '8080', 10),
     host: process.env.HOST ?? 'localhost',
   } as AppConfig,
 
@@ -122,8 +122,8 @@ export const envs = {
       process.env.CORS_ORIGIN === '*'
         ? true
         : (process.env.CORS_ORIGIN?.split(',') ?? [
-            'http://localhost:3000',
-            'http://localhost:3001',
+            'http://localhost:8080',
+            'http://localhost:8081',
           ]),
     credentials: process.env.CORS_CREDENTIALS === 'true',
   },
